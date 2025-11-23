@@ -58,7 +58,7 @@ export async function loadMovies(movies, query){
 
 				newBtn.addEventListener('click', ()=>{
 					const nextMovies = movies.slice(currentCount, currentCount + showCount);
-  				renderMovieList(nextMovies, mainContainer);
+  					renderMovieList(nextMovies, mainContainer);
 					currentCount += nextMovies.length;
 
 					if(currentCount >= movies.length) {

@@ -25,6 +25,14 @@ export function renderMovieList(movieList, mainContainer, value) {
     const moviePoster = document.createElement('img');
     moviePoster.classList.add('movie_poster');
     moviePoster.src = IMAGE_URL + movie.poster_path;
+    moviePoster.dataset.movieId = movie.id;
+    moviePoster.dataset.title = movie.title;
+    moviePoster.dataset.overview = movie.overview;
+    moviePoster.dataset.genre_ids = movie.genre_ids;
+    moviePoster.dataset.rating_score = (movie.vote_average).toFixed(1);
+    moviePoster.dataset.poster = IMAGE_URL + movie.poster_path;
+    moviePoster.dataset.genre = movie.genre_ids;
+
     popularMovieContainer.appendChild(moviePoster);
 
     const movieName = document.createElement('a');
