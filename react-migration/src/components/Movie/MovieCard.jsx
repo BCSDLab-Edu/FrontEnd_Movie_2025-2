@@ -14,7 +14,7 @@ export default function MovieCard({ movie, onClick }) {
       <a className="movie_name">{movie.title}</a>
 
       <div className="rating_container">
-        <span className="rating">{(movie.vote_average || 0).toFixed(1)}</span>
+        <span className="rating">{(movie.vote_average===10)?(movie.vote_average || 0).toFixed(0):(movie.vote_average || 0).toFixed(1)}</span>
         <img className="star_icon" src="/src/assets/star.svg" alt="star" />
       </div>
     </div>

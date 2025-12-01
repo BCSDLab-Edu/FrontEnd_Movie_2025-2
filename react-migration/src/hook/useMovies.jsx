@@ -7,22 +7,16 @@ export function useMovies() {
   const [page, setPage] = useState(1);
   const [isMain, setIsMain] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [titleRendered, setTitleRendered] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  const loadPopular = useCallback(async (initial = false) => {
+const loadPopular = useCallback(async () => {
     setLoading(true);
-    const usePage = initial ? 1 : page;
-    const results = await popularMovieApi(usePage);
-    if (initial) {
-      setMovies(results);
-      setPage(1);
-    } else {
-      setMovies(prev => [...prev, ...results]);
-    }
+    const results = await popularMovieApi(1);
+    setMovies(results); 
+    setPage(1); 
     setIsMain(true);
     setLoading(false);
-  }, [page]);
+}, []);
 
   const loadMore = async () => {
     setLoading(true);
@@ -44,7 +38,6 @@ export function useMovies() {
   };
 
   useEffect(() => {
-    // initial load
     (async () => {
       setLoading(true);
       const results = await popularMovieApi(1);
@@ -56,14 +49,11 @@ export function useMovies() {
 
   return {
     movies,
-    setMovies,
     loadMore,
     doSearch,
     searchQuery,
     loadPopular,
     isMain,
-    loading,
-    titleRendered,
-    setTitleRendered,
+    loading
   };
 }

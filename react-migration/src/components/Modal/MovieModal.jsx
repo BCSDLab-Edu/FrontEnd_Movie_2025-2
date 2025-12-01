@@ -8,8 +8,6 @@ export default function MovieModal({ movie, onClose }) {
 	const [genreNames, setGenreNames] = useState([]);
   const [myRating, setMyRating] = useState(0);
 
-  const rawGenres = movie.genre_ids || movie.genres || [];
-
 	const ratingComment = (r) => {
     if (r === 0) return "완전 별로에요";
     if (r <= 2) return "별로에요";
@@ -25,13 +23,13 @@ export default function MovieModal({ movie, onClose }) {
   }, [movie]);
 
 	useEffect(() => {
-    const saved = localStorage.getItem(`rating_${movie.id}`);
+    const saved = localStorage.getItem(`rating_${movie.title}`);
     if (saved) setMyRating(Number(saved));
   }, [movie]);
 
   const handleRating = (r) => {
     setMyRating(r);
-    localStorage.setItem(`rating_${movie.id}`, r);
+    localStorage.setItem(`rating_${movie.title}`, r);
   };
 
   return (
@@ -54,9 +52,9 @@ export default function MovieModal({ movie, onClose }) {
             <div className="genre_container">
               <a id="genre">{genreNames.join(", ")}</a>
               <img src={star} id="modal_rating_star" alt="star" />
-              <a id="rating_score">{(movie.vote_average || movie.ratingScore || 0).toFixed(1)}</a>
+              <a id="rating_score">{(movie.vote_average || 0).toFixed(1)}</a>
             </div>
-            <div id="overview">{movie.overview}</div>
+            <div id="overview">{movie.overview||"..."}</div>
 
             <div className="my_rating_container">
               <a id="rating_text">내 별점</a>
