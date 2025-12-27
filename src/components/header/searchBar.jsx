@@ -1,13 +1,16 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function SearchBar({ onSearch }) {
   const [value, setValue] = useState("");
   const [expanded, setExpanded] = useState(false);
+  const navigate = useNavigate();
 
   const onKeyDown = async (e) => {
     if (e.key === "Enter") {
       const q = value.trim();
       if (q) {
+        navigate(`/search?query=${encodeURIComponent(q)}`);
         await onSearch(q);
         setValue("");
         setExpanded(true);
@@ -16,12 +19,12 @@ export default function SearchBar({ onSearch }) {
   };
 
   return (
-    <div className={`flex h-11 relative gap-2.5 mr-2.5 mt-2.5 transition-all duration-300
-    ${expanded ? 'w-80' : "w-80 max-[425px]:w-12"}
+    <div className={`flex h-11 relative gap-2.5 mr-4 mt-2.5 transition-all duration-300
+    ${expanded ? 'w-80' : "w-80 max-[430px]:w-12"}
     `}>
       <input
-        className={`w-full border border=#ccc pr-2.5 pl-2.5 rounded-md text-black ${expanded ? "placeholder-gray-400"
-          : "max-[425px]:placeholder-transparent"} `}
+        className={`w-full pr-2.5 pl-2.5 bg-white rounded-md text-black ${expanded ? "placeholder-gray-400"
+          : "max-[430px]:placeholder-transparent"} `}
         type="text"
         placeholder="Search movies..."
         value={value}

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { popularMovieApi } from "../api/popularMovieApi";
 import { searchMovies } from "../api/searchMovieApi";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 export function useMovies() {
   const [movies, setMovies] = useState([]);
@@ -10,6 +10,7 @@ export function useMovies() {
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
+  
 
 const loadPopular = useCallback(async () => {
     setLoading(true);
@@ -38,7 +39,6 @@ const loadPopular = useCallback(async () => {
     setIsMain(false);
     setPage(1);
     setLoading(false);
-    navigate(`/search/${query}`);
   };
 
   useEffect(() => {

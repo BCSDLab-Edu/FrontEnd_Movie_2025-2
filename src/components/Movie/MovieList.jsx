@@ -3,7 +3,12 @@ import MovieCard from "./MovieCard";
 
 export default function MovieList({ movies, onPosterClick }) {
   return (
-    <div className="w-[890px] h-full flex flex-wrap mt-5 mb-5 ">
+    <div className="max-w-222.5
+        grid
+        grid-cols-2
+        md:grid-cols-4
+        sm:grid-cols-3
+        gap-6 ">
       {movies.map((m, index) => (
         <MovieCard 
           key={`${m.id}-${index}`} 
