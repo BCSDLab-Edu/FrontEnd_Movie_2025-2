@@ -1,9 +1,11 @@
 import { useNavigate } from "react-router-dom"
-import { useAuth } from "../../context/AuthContext";
-
+import useAuthStore from "../../store/useAuthStore";
 export default function PopOver(){
-	const {isLogin, logout} = useAuth();
+
+	const {logout, isAuthenticated} = useAuthStore();
 	const navigate = useNavigate();
+	const clearAuthStore = useAuthStore.persist.clearStorage;
+
 
   return(
 		<div className="flex flex-col rounded-xl overflow-hidden w-26.75 h-24.75 bg-white text-black">
@@ -11,19 +13,20 @@ export default function PopOver(){
 
 			
 			<button className="w-full h-1/2 text-lg font-bold hover:bg-gray-100 border-b" onClick={()=>{
-				(!isLogin?navigate('/login'):navigate('/mypage'))
-				}}>{!isLogin?"로그인":"마이페이지"}</button>
+				(!isAuthenticated?navigate('/login'):navigate('/mypage'))
+				}}>{!isAuthenticated?"로그인":"마이페이지"}</button>
 
 			<button className="w-full h-1/2 text-lg font-bold hover:bg-gray-100 border-b"
 			onClick={()=>{
-				if(!isLogin){
+				if(!isAuthenticated){
 					navigate('/join');
 				}
 				else{
 					navigate("/login");
 					logout();
+					clearAuthStore();//currentuserEmail 삭제
 				}
-			}}>{!isLogin?"회원가입":"로그아웃"}</button>
+			}}>{!isAuthenticated?"회원가입":"로그아웃"}</button>
 		</div>
 	)
 }

@@ -24,7 +24,7 @@ export default function JoinPage(){
 						<Join.Input
 						name="genre"
 						type="text"
-						placeholder="선호장르"
+						placeholder="선호장르(,로 구분)"
 						/>
 
 						<Join.Input

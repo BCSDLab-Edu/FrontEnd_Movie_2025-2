@@ -4,6 +4,7 @@ import MovieList from "../components/Movie/MovieList";
 import MovieModal from "../components/Modal/MovieModal";
 import { useMovies } from "../hook/useMovies";
 
+
 export default function Home() {
   const {
     movies,
@@ -15,6 +16,7 @@ export default function Home() {
     loading
   } = useMovies();
 
+
   const [selected, setSelected] = useState(false);
   const [selectedMovies, setSelectedMovies] = useState(null);
   const [showCount, setShowCount] = useState(8);
@@ -22,6 +24,7 @@ export default function Home() {
   useEffect(() => {
     if (!isMain) setShowCount(8);
   }, [isMain]);
+
 
   const handleMore = () => {
     setShowCount(prev => prev + 8);

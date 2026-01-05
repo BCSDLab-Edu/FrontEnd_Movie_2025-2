@@ -1,11 +1,11 @@
 import { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "./AuthContext";
+import useAuthStore from "../store/useAuthStore";
 
 const LoginContext = createContext();
 
 export default function Login({ children }) {
-  const {login} = useAuth();
+  const {login} = useAuthStore(); 
   const navigate = useNavigate();
   const [values, setValues] = useState({
     email: "",

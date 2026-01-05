@@ -4,16 +4,17 @@ import nostar from "../../assets/nostar.svg"
 import { GENRE_MAP } from "../../utility/genre";
 import heart from "../../assets/Heart.png"
 import noHeart from "../../assets/noHeart.svg"
-import { useRating } from "../../context/RatingContext";
+import useMovieStore from "../../store/useMovieStore";
 
 
 export default function MovieModal({ movie, onClose }) {
-  const {addRating, ratingMovies} = useRating();
+  const {addRating, addHeart} = useMovieStore();
 	const [genreNames, setGenreNames] = useState([]);
   const [myRating, setMyRating] = useState(0);
   const [isHeart, setIsHeart] = useState(false);
 
   if (!movie) return null;
+
 	const ratingComment = (r) => {
     if (r > 0 && r <= 4) return "별로에요";
     if (r === 6) return "보통이에요";
@@ -21,26 +22,38 @@ export default function MovieModal({ movie, onClose }) {
     return "최고에요!";
   };
 
-	useEffect(() => {
+	useEffect(() => { // 장르 아이디를 이름으로 변환
     if (movie.genre_ids) {
       const names = movie.genre_ids.map(id => GENRE_MAP[id] || "알 수 없음");
       setGenreNames(names);
     }
   }, [movie]);
 
-  useEffect(() => {
-    const saved = ratingMovies[movie.id];
-    if (saved) {
-      setMyRating(saved.rating);
-    } else {
-      setMyRating(0);
-    }
-  }, [movie, ratingMovies]);
+  useEffect(()=>{ // 사용자의 별점 및 하트 불러오기
+    const saved = localStorage.getItem('movie-storage');
+    if(saved){
+      const parsed = JSON.parse(saved);
+      const movieRating = parsed.state.ratingMovies[movie.id];
+      const movieHeart = parsed.state.heartMovies[movie.id];
 
-  const handleRating = (movies,r) => {
+      if(movieRating){
+        setMyRating(movieRating.rating);
+      }
+      if(movieHeart){
+        setIsHeart(movieHeart.heart);
+      }
+    }
+  }, [movie]);
+
+
+  const handleRating = (movies,r) => { // 별점 업데이트
     setMyRating(r);
     addRating(movies,movies.id,r);
   };
+
+  const handleHeart = (movies, h) => { // 하트 업데이트
+    addHeart(movies,movies.id,h);
+  }
 
   return (
     <div className="fixed inset-0 flex justify-center items-center bg-[rgba(0,0,0,0.6)] z-250">
@@ -75,7 +88,11 @@ export default function MovieModal({ movie, onClose }) {
               alt="star" />
               <a id="rating_score" className="text-white">{(movie.vote_average || 0).toFixed(1)}</a>
               <button
-                onClick={() => setIsHeart(prev => !prev)}
+                onClick={() => { // 클릭시 하트 토글 후 상태 저장
+                  const next = !isHeart;
+                  setIsHeart(next);
+                  handleHeart(movie, next);
+                }}
                 className="absolute right-0"
               >
                 <img
