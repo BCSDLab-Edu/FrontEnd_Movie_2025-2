@@ -56,4 +56,5 @@ export interface MovieDetail {
   video: boolean;
   vote_average: number;
   vote_count: number;
+  my_vote?: number;
 }
