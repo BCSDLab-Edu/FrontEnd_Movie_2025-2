@@ -1,6 +1,6 @@
 import React,{useState} from "react";
 import {useNavigate} from "react-router-dom";
-import useUser from "../store/user.jsx"
+import useUser from "../store/user.js"
 import logo_image from "../assets/logo.png";
 import search_btn_image from "../assets/search_button.png";
 import login_image from "../assets/login.svg";
@@ -10,25 +10,25 @@ export default function MovieHeader() {
     const [show_login, setShowLogin]=useState(false);
     const user=useUser();
     const navigate=useNavigate();
-    const handlerInputQuery=(e)=>{ 
+    const handlerInputQuery=(e: React.ChangeEvent<HTMLInputElement>)=>{ 
         e.preventDefault();
         setInputQuery(e.target.value);
     };
-    const handleSubmit=(e)=>{
+    const handleSubmit=(e: React.FormEvent<HTMLFormElement>)=>{
         e.preventDefault();
         if (input_query==="") return;
         console.log("submit:", input_query);
         navigate(`/search?query=${input_query}`);
     }
-    const handlerLogo=(e)=>{
+    const handlerLogo=(e: React.MouseEvent)=>{
         e.preventDefault();
         navigate(`/`);
     }
-    const handlerShowLogin=(e)=>{
+    const handlerShowLogin=(e: React.MouseEvent)=>{
         e.preventDefault();
         setShowLogin(!show_login);
     }
-    const handlerLoginout=(e)=>{
+    const handlerLoginout=(e: React.MouseEvent)=>{
         e.preventDefault();
         if (user.id==="") {
             navigate(`/login`);
@@ -37,7 +37,7 @@ export default function MovieHeader() {
             navigate(`/`);
         }
     }
-    const handlerSignup=(e)=>{
+    const handlerSignup=(e: React.MouseEvent)=>{
         e.preventDefault();
         if (user.id==="") {
             navigate(`/signup`);
@@ -46,10 +46,10 @@ export default function MovieHeader() {
         }
     }
     return (
-        <header className="w-full h-[60px] relative !border-b-[2px] !border-gray-500">
+        <header className="w-full h-[60px] relative border-b-[2px] border-gray-500">
             <button
                 className="w-[123px] h-[20px] absolute left-[20px] top-[20px]"
-                onClick={(e)=>handlerLogo(e)}
+                onClick={handlerLogo}
             >
                 <img
                     className="w-full h-full"
@@ -57,14 +57,14 @@ export default function MovieHeader() {
                 />
             </button>
             <form className="w-[320px] max-[750px]:w-[44px] max-[750px]:focus-within:w-[calc(100%-100px)] h-[44px] absolute right-[80px] top-[8px] bg-white rounded-[8px] flex justify-between items-center group"
-                onSubmit={(e) => handleSubmit(e)}
+                onSubmit={handleSubmit}
             >
                 <input 
                     type="text" 
                     value={input_query} 
                     className="text-black m-[10px] w-[240px] max-[750px]:hidden max-[750px]:group-focus-within:block"
                     placeholder="검색" 
-                    onChange={(e) => handlerInputQuery(e)}/>
+                    onChange={handlerInputQuery}/>
                 <button className="w-[24px] h-[24px] m-[10px]">
                     <img
                         className="w-full h-full bg-white"
@@ -74,7 +74,7 @@ export default function MovieHeader() {
             </form>       
             <button 
                 className="w-[37px] h-[37px] absolute right-[35px] top-[12px]"
-                onClick={(e)=>handlerShowLogin(e)}
+                onClick={handlerShowLogin}
             >
                 <img 
                     className="w-full h-full rounded-[50%] object-cover" 
@@ -86,12 +86,12 @@ export default function MovieHeader() {
                 className={`${(show_login)?`block`:`hidden`} absolute top-[65px] right-[0px] bg-white text-black flex flex-col rounded-[5px] [&_*]:font-[600]`}
             >
                 <button
-                    onClick={e=>handlerLoginout(e)}
+                    onClick={handlerLoginout}
                     className={`w-[107px] h-[44px] ${(user.id==="")?`text-black`:`text-red-500`}`}
                 >{(user.id==="")?`로그인`:`로그아웃`}</button>
                 <hr className={`border-[1px] border-zinc-400`}/>
                 <button
-                    onClick={e=>handlerSignup(e)}
+                    onClick={handlerSignup}
                     className={`w-[107px] h-[44px]`}
                 >{(user.id==="")?`회원 가입`:`마이페이지`}</button>
             </div>
