@@ -1,57 +1,62 @@
 import { useState, useEffect, useCallback } from "react";
 import { popularMovieApi } from "../api/popularMovieApi";
 import { searchMovies } from "../api/searchMovieApi";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 export function useMovies() {
-  const [movies, setMovies] = useState([]);
-  const [page, setPage] = useState(1);
+  const [searchList, setSearchList] = useState([]);
   const [isMain, setIsMain] = useState(true);
-  const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
   
+  const popularQuery = useInfiniteQuery({
+    queryKey: ['popularMovies'],
+    queryFn: ({pageParam = 1}) => popularMovieApi(pageParam),
+    getNextPageParam: (lastPage, allPages) =>{
+      if(lastPage.length === 0) return undefined;
+      return allPages.length + 1;
+    },
+    enabled: isMain,
+    suspense: true,
+  });
 
-const loadPopular = useCallback(async () => {
-    setLoading(true);
-    const results = await popularMovieApi(1);
-    setMovies(results); 
-    setPage(1); 
-    setIsMain(true);
-    setLoading(false);
-    navigate(`/`);
-}, []);
+  const popularMovies = popularQuery.data ? popularQuery.data.pages.flat() : [];
 
-  const loadMore = async () => {
-    setLoading(true);
-    const next = page + 1;
-    const more = await popularMovieApi(next);
-    setMovies(prev => [...prev, ...more]);
-    setPage(next);
-    setLoading(false);
-  };
+  const {data: searchData=[]} = useQuery({
+    queryKey: ['searchMovies', searchQuery],
+    queryFn: () => searchMovies(searchQuery),
+    enabled: !!searchQuery,
+    suspense: true,
+  });
 
   const doSearch = async (query) => {
-    setLoading(true);
     setSearchQuery(query);
-    const results = await searchMovies(query);
-    setMovies(results);
     setIsMain(false);
-    setPage(1);
-    setLoading(false);
   };
 
+  const goMain = ()=>{
+    setIsMain(true);
+    setSearchQuery("");
+    navigate(`/`);
+  }
+
   useEffect(() => {
-    loadPopular();
-  }, [loadPopular]);
+  if (!searchQuery) return;
+  setSearchList(searchData);
+}, [searchData, searchQuery]);
+
+
 
   return {
-    movies,
-    loadMore,
+    searchList,
+    popularMovies,
     doSearch,
     searchQuery,
-    loadPopular,
     isMain,
-    loading
+    goMain,
+    fetchNextPage: popularQuery.fetchNextPage,
+    hasNextPage: popularQuery.hasNextPage,
+    isFetchingNextPage: popularQuery.isFetchingNextPage,
   };
 }
