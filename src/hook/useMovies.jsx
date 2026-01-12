@@ -12,7 +12,11 @@ export function useMovies() {
   
   const popularQuery = useInfiniteQuery({
     queryKey: ['popularMovies'],
-    queryFn: ({pageParam = 1}) => popularMovieApi(pageParam),
+    queryFn: async ({ pageParam = 1 }) => {
+      await new Promise((r) => setTimeout(r, 3000));
+      return popularMovieApi(pageParam);
+    },
+
     getNextPageParam: (lastPage, allPages) =>{
       if(lastPage.length === 0) return undefined;
       return allPages.length + 1;
